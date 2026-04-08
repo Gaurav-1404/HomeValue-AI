@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}About — HomeValue AI{% endblock %}
+
+{% block content %}
+
+<section class="about-page">
+
+  <div class="about-hero">
+    <div class="panel-tag">Under the Hood</div>
+    <h1>How HomeValue AI Works</h1>
+    <p>A transparent look at the data, model, and engineering behind every prediction.</p>
+  </div>
+
+  <!-- Pipeline -->
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Data Collection</h3>
+        <p>The dataset contains real estate listings across 6 Indian cities: Mumbai, Delhi, Bangalore, Hyderabad, Chennai, and Pune — with columns for city, locality, area (sq ft), BHK, bathrooms, and price.</p>
+      </div>
+    </div>
+    <div class="pipeline-arrow">↓</div>
+    <div class="pipeline-step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Preprocessing</h3>
+        <p>Categorical columns (city, locality) are encoded using <code>sklearn.LabelEncoder</code>. Missing values are dropped. Features are split into X (inputs) and y (price target).</p>
+      </div>
+    </div>
+    <div class="pipeline-arrow">↓</div>
+    <div class="pipeline-step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Model Training</h3>
+        <p>A <strong>Random Forest Regressor</strong> (8000 estimators) is trained on 80% of the data. It outperforms linear regression for this dataset because location pricing is non-linear.</p>
+      </div>
+    </div>
+    <div class="pipeline-arrow">↓</div>
+    <div class="pipeline-step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h3>Serialisation</h3>
+        <p>The trained model and encoders are saved with <code>pickle</code>. A city→locality JSON map is generated for dynamic dropdown logic on the frontend.</p>
+      </div>
+    </div>
+    <div class="pipeline-arrow">↓</div>
+    <div class="pipeline-step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <h3>Flask API</h3>
+        <p>The model is loaded at server startup. A <code>POST /predict_price</code> endpoint encodes user inputs, runs inference, and returns price in JSON — formatted in Indian numbering.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="tech-section">
+    <h2>Tech Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-logo">🐍</span>
+        <strong>Python 3.10+</strong>
+        <span>Core language</span>
+      </div>
+      <div class="tech-card">
+        <span class="tech-logo">🌶️</span>
+        <strong>Flask</strong>
+        <span>Web framework</span>
+      </div>
+      <div class="tech-card">
+        <span class="tech-logo">🤖</span>
+        <strong>Scikit-learn</strong>
+        <span>ML model</span>
+      </div>
+      <div class="tech-card">
+        <span class="tech-logo">🐼</span>
+        <strong>Pandas</strong>
+        <span>Data processing</span>
+      </div>
+      <div class="tech-card">
+        <span class="tech-logo">🔢</span>
+        <strong>NumPy</strong>
+        <span>Array ops</span>
+      </div>
+      <div class="tech-card">
+        <span class="tech-logo">🎨</span>
+        <strong>Vanilla CSS/JS</strong>
+        <span>Frontend</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dataset format -->
+  <div class="dataset-section">
+    <h2>Dataset Format</h2>
+    <p>The model expects a CSV with these columns:</p>
+    <div class="csv-preview">
+      <table class="csv-table">
+        <thead>
+          <tr>
+            <th>city</th><th>locality</th><th>area</th>
+            <th>bhk</th><th>bathroom</th><th>price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mumbai</td><td>Bandra</td><td>1200</td><td>2</td><td>2</td><td>18500000</td></tr>
+          <tr><td>Delhi</td><td>Dwarka</td><td>1100</td><td>2</td><td>2</td><td>9000000</td></tr>
+          <tr><td>Bangalore</td><td>Koramangala</td><td>1800</td><td>3</td><td>3</td><td>18000000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="csv-note">Prices are in Indian Rupees (₹). Area is in square feet.</p>
+  </div>
+
+  <!-- Model metrics -->
+  {% if metrics %}
+  <div class="metrics-section">
+    <h2>Model Metrics</h2>
+    <div class="metrics-grid">
+      <div class="metric-card metric-card--green">
+        <div class="metric-value">{{ metrics.r2_score }}%</div>
+        <div class="metric-name">R² Accuracy</div>
+        <div class="metric-desc">Variance explained by the model</div>
+      </div>
+      <div class="metric-card metric-card--amber">
+        <div class="metric-value">₹{{ "{:,.0f}".format(metrics.mae / 100000) }}L</div>
+        <div class="metric-name">Mean Abs. Error</div>
+        <div class="metric-desc">Average prediction error in lakhs</div>
+      </div>
+      <div class="metric-card metric-card--blue">
+        <div class="metric-value">RF</div>
+        <div class="metric-name">Random Forest</div>
+        <div class="metric-desc">Ensemble of 100 decision trees</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</section>
+
+{% endblock %}

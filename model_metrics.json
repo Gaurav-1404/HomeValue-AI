@@ -1,0 +1,6 @@
+{
+  "r2_score": 99.3,
+  "mae": 59466,
+  "model_type": "Random Forest Regressor",
+  "n_estimators": 100
+}

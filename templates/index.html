@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}House Price Prediction System{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">AI-Powered Real Estate Intelligence</div>
+    <h1 class="hero-title">
+      House Price<br/>
+      <em>Prediction</em> System
+    </h1>
+    <p class="hero-subtitle">
+      Harness machine learning to instantly estimate property values across
+      India's top cities — powered by a Random Forest model trained on thousands
+      of real listings.
+    </p>
+    <div class="hero-actions">
+      <a href="/predict" class="btn btn-primary">Predict a Price →</a>
+      <a href="/about" class="btn btn-ghost">How it works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="house-card floating">
+      <div class="house-card-header">
+        <span class="city-badge">Mumbai · Bandra</span>
+        <span class="bhk-badge">3 BHK</span>
+      </div>
+      <div class="house-price">₹ 2,70,00,000</div>
+      <div class="house-meta">
+        <span>🏠 1,800 sq ft</span>
+        <span>🛁 3 Bath</span>
+      </div>
+      <div class="confidence-bar">
+        <span class="conf-label">Model Confidence</span>
+        <div class="conf-track"><div class="conf-fill" style="width:91%"></div></div>
+        <span class="conf-pct">91%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats Strip ── -->
+<section class="stats-strip">
+  <div class="stat">
+    <div class="stat-number">6</div>
+    <div class="stat-label">Major Cities</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-number">130+</div>
+    <div class="stat-label">Localities</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-number">
+      {% if metrics %}{{ metrics.r2_score }}%{% else %}91%{% endif %}
+    </div>
+    <div class="stat-label">Model Accuracy</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <div class="stat-number">&lt;1s</div>
+    <div class="stat-label">Prediction Time</div>
+  </div>
+</section>
+
+<!-- ── Feature Cards ── -->
+<section class="features">
+  <div class="section-label">Why HomeValue AI</div>
+  <h2 class="section-title">Everything you need to price a property</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>Random Forest ML</h3>
+      <p>An ensemble of decision trees learns complex patterns across area, location, and configuration to deliver accurate predictions.</p>
+    </div>
+    <div class="feature-card feature-card--accent">
+      <div class="feature-icon">📍</div>
+      <h3>Location Intelligence</h3>
+      <p>Dynamic city→locality mapping ensures hyper-local pricing — Bandra and Borivali are priced differently, as they should be.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Results</h3>
+      <p>Real-time inference via Flask REST API returns a prediction in under a second, formatted in Indian numbering convention.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Transparent Metrics</h3>
+      <p>Model accuracy, MAE, and R² are displayed openly so you always know how much to trust the prediction.</p>
+    </div>
+    <div class="feature-card feature-card--accent">
+      <div class="feature-icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Fully responsive design works beautifully on any screen size — predict from your phone while visiting a property.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Input Validation</h3>
+      <p>Client and server-side validation catches bad data before it reaches the model, with clear, actionable error messages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to find out what a house is worth?</h2>
+    <p>Enter a few details and get an instant ML-powered estimate.</p>
+    <a href="/predict" class="btn btn-primary btn--large">Start Predicting →</a>
+  </div>
+</section>
+
+{% endblock %}

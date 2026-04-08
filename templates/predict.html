@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Predict House Price{% endblock %}
+
+{% block content %}
+
+<section class="predict-page">
+  <div class="predict-layout">
+
+    <!-- ── Left: Form Panel ── -->
+    <div class="form-panel">
+      <div class="form-panel-header">
+        <div class="panel-tag">ML-Powered Estimator</div>
+        <h1>Predict House Price</h1>
+        <p>Fill in the property details below and get an instant estimate.</p>
+      </div>
+
+      <form id="predictForm" class="predict-form" novalidate>
+
+        <!-- City -->
+        <div class="field-group">
+          <label for="city">City</label>
+          <div class="select-wrapper">
+            <select id="city" name="city" required>
+              <option value="">— Select a city —</option>
+              {% for city in cities %}
+                <option value="{{ city }}">{{ city }}</option>
+              {% endfor %}
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+          <span class="field-error" id="city-error"></span>
+        </div>
+
+        <!-- Locality (dynamic) -->
+        <div class="field-group">
+          <label for="locality">Locality</label>
+          <div class="select-wrapper">
+            <select id="locality" name="locality" required disabled>
+              <option value="">— Select city first —</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+          <span class="field-error" id="locality-error"></span>
+        </div>
+
+        <!-- Area -->
+        <div class="field-group">
+          <label for="area">Area (sq ft)</label>
+          <div class="input-wrapper">
+            <input type="number" id="area" name="area"
+              placeholder="e.g. 1500" min="100" max="50000" required />
+            <span class="input-unit">sq ft</span>
+          </div>
+          <span class="field-error" id="area-error"></span>
+        </div>
+
+        <!-- BHK & Bathrooms (side by side) -->
+        <div class="field-row">
+          <div class="field-group">
+            <label for="bhk">Bedrooms (BHK)</label>
+            <div class="stepper" id="bhk-stepper">
+              <button type="button" class="step-btn" data-action="dec" data-target="bhk">−</button>
+              <input type="number" id="bhk" name="bhk" value="2" min="1" max="10" readonly />
+              <button type="button" class="step-btn" data-action="inc" data-target="bhk">+</button>
+            </div>
+            <span class="field-error" id="bhk-error"></span>
+          </div>
+          <div class="field-group">
+            <label for="bathroom">Bathrooms</label>
+            <div class="stepper" id="bathroom-stepper">
+              <button type="button" class="step-btn" data-action="dec" data-target="bathroom">−</button>
+              <input type="number" id="bathroom" name="bathroom" value="2" min="1" max="10" readonly />
+              <button type="button" class="step-btn" data-action="inc" data-target="bathroom">+</button>
+            </div>
+            <span class="field-error" id="bathroom-error"></span>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-predict" id="submitBtn">
+          <span class="btn-text">Predict Price</span>
+          <span class="btn-loader hidden" id="btnLoader">
+            <span class="spinner"></span> Predicting…
+          </span>
+        </button>
+
+      </form>
+    </div>
+
+    <!-- ── Right: Result Panel ── -->
+    <div class="result-panel" id="resultPanel">
+
+      <!-- Empty state -->
+      <div class="result-empty" id="resultEmpty">
+        <div class="empty-icon">🏘️</div>
+        <h3>Your estimate will appear here</h3>
+        <p>Fill in the property details and click <strong>Predict Price</strong>.</p>
+      </div>
+
+      <!-- Result card (hidden until prediction) -->
+      <div class="result-card hidden" id="resultCard">
+        <div class="result-tag">Estimated Market Value</div>
+        <div class="result-price" id="resultPrice">₹ —</div>
+        <div class="result-sub" id="resultSub"></div>
+
+        <div class="result-details" id="resultDetails"></div>
+
+        <div class="result-breakdown">
+          <div class="breakdown-row">
+            <span>Base price / sq ft</span>
+            <span id="pricePerSqft">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Value in Lakhs</span>
+            <span id="priceLakhs">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Value in Crores</span>
+            <span id="priceCrores">—</span>
+          </div>
+        </div>
+
+        <a href="/predict" class="btn btn-ghost btn-sm" id="predictAgainBtn">Predict Another →</a>
+      </div>
+
+      <!-- Error card -->
+      <div class="error-card hidden" id="errorCard">
+        <div class="error-icon">⚠️</div>
+        <h3>Prediction Failed</h3>
+        <p id="errorMsg"></p>
+      </div>
+
+      <!-- Model info sidebar -->
+      {% if metrics %}
+      <div class="model-info-card">
+        <div class="model-info-title">Model Performance</div>
+        <div class="model-stat">
+          <span>Accuracy (R²)</span>
+          <strong>{{ metrics.r2_score }}%</strong>
+        </div>
+        <div class="model-stat">
+          <span>Mean Abs. Error</span>
+          <strong>₹ {{ "{:,}".format(metrics.mae) }}</strong>
+        </div>
+        <div class="model-stat">
+          <span>Algorithm</span>
+          <strong>{{ metrics.model_type }}</strong>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

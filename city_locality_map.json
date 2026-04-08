@@ -1,0 +1,62 @@
+{
+  "Bangalore": [
+    "Electronic City",
+    "HSR Layout",
+    "Indiranagar",
+    "Jayanagar",
+    "Koramangala",
+    "Marathahalli",
+    "Whitefield"
+  ],
+  "Chennai": [
+    "Adyar",
+    "Anna Nagar",
+    "OMR",
+    "Porur",
+    "T Nagar",
+    "Velachery"
+  ],
+  "Delhi": [
+    "Dwarka",
+    "Janakpuri",
+    "Lajpat Nagar",
+    "Pitampura",
+    "Rohini",
+    "Saket",
+    "Vasant Kunj"
+  ],
+  "Hyderabad": [
+    "Banjara Hills",
+    "Gachibowli",
+    "Hitech City",
+    "Jubilee Hills",
+    "Kondapur",
+    "Madhapur"
+  ],
+  "Kolkata": [
+    "Alipore",
+    "Ballygunge",
+    "New Town",
+    "Park Street",
+    "Rajarhat",
+    "Salt Lake"
+  ],
+  "Mumbai": [
+    "Andheri",
+    "Bandra",
+    "Borivali",
+    "Juhu",
+    "Kurla",
+    "Malad",
+    "Powai",
+    "Thane"
+  ],
+  "Pune": [
+    "Aundh",
+    "Baner",
+    "Hinjewadi",
+    "Koregaon Park",
+    "Kothrud",
+    "Wakad"
+  ]
+}
